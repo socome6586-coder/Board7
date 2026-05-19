@@ -200,6 +200,29 @@ public class PdsController {
 		return mv;
 	}
 	
+	// /Pds/UpdateForm?
+	@RequestMapping("/UpdateForm")
+	public ModelAndView updateForm(
+			@RequestParam HashMap<String, Object> map) {
+		
+		// 메뉴목록
+		List<MenuDTO> menuList = menuMapper.getMenuList();
+		
+		// 수정할 Board 정보 idx 로 검색
+		PdsDto pds = pdsService.getPds(map);
+		
+		// 수정할 Files 정보 idx 로 검색
+		List <FilesDto> fileList = pdsService.getFileList(map);
+		
+		ModelAndView mv = new ModelAndView();
+		mv.setViewName("pds/update");
+		mv.addObject("menuList", menuList);
+		mv.addObject("pds", pds);
+		mv.addObject("fileList", fileList);
+		
+		mv.addObject("map", map);
+		return mv;
+	}
 	
 	
 	
