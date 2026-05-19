@@ -173,12 +173,22 @@
 	
 	<!-- setDelete : idx 에 해당하는 Board 정보를 삭제 -->
 	<delete id="setDelete">
+	
 	DELETE
 	FROM   BOARD
 	WHERE  IDX = #{idx}
 	
 	</delete>
 	
+	<!-- setUpdate -->
+	<update id="setUpdate">
+	
+	UPDATE BOARD
+	SET    TITLE   = #{title},
+		   CONTENT = #{content}
+	WHERE  IDX = #{idx}
+	
+	</update>
 	
 </mapper>
 

@@ -224,7 +224,26 @@ public class PdsController {
 		return mv;
 	}
 	
-	
+	// /Pds/Update
+	// map {idx=818, menu_id=MENU01, nowpage=1, title=지울글 수정, content=asdafs ㅁㄴㅇㅁㄹ}
+	// MultipartFile [] { upfile=(binary), upfile=(binary) }
+	@RequestMapping("/Update")
+	public ModelAndView update(
+			@RequestParam HashMap<String, Object> map,
+			@RequestParam("value=upfile") MultipartFile [] uploadfiles
+			) {
+		
+		// 필요한 정보 수정
+		pdsService.setUpdate(map, uploadfiles);
+		
+		// 돌아갈 주소
+		ModelAndView mv  = new ModelAndView();
+		String       loc = "redirect:/Pds/List" 
+		   + "?menu_id=" + map.get("menu_id")
+		   + "&nowpage=" + map.get("nowpage");
+		mv.setViewName(loc);
+		return mv;
+	}
 	
 	//-----------------------------------------------------------------
 	// 파일다운로드
